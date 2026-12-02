@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Roast & Crumb | Artisan Cafe & Bistro</title>
+  <style>
+    :root {
+      --bg-cream: #faf7f2;
+      --bg-white: #ffffff;
+      --espresso: #2c1e16;
+      --terracotta: #b85d3b;
+      --terracotta-dark: #96482b;
+      --text-muted: #6b5e55;
+      --border: #e6dfd5;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Georgia", serif;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--espresso);
+      line-height: 1.6;
+    }
+
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: var(--espresso);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--terracotta);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--espresso);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--terracotta);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem 4.5rem;
+      text-align: center;
+    }
+
+    .tagline {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.8rem;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      line-height: 1.15;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 2rem;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.85rem 1.8rem;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: background 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--espresso);
+      color: var(--espresso);
+    }
+
+    .btn-outline:hover {
+      background: var(--espresso);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+    }
+
+    /* Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .menu-category {
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .menu-category h3 {
+      font-size: 1.4rem;
+      color: var(--terracotta);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1.25rem;
+    }
+
+    .menu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .item-info h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .item-info p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--espresso);
+      margin-left: 1rem;
+    }
+
+    /* Reservation / Visit Box */
+    .visit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      background: var(--bg-white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.5rem;
+    }
+
+    .info-block h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .info-block p {
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-cream);
+      color: var(--espresso);
+    }
+
+    #booking-msg {
+      margin-top: 0.85rem;
+      color: #2e7d32;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">Roast <span>&</span> Crumb</a>
+      <nav class="sans">
+        <ul>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#visit">Visit & Reserve</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <span class="tagline sans">Small-Batch Coffee & Freshly Baked Goods</span>
+    <h1>Slow Mornings, Artisanal Brews & Warm Plates</h1>
+    <p class="sans">Step into a cozy neighborhood space crafted for great conversations, specialty pour-overs, and wood-fired sourdough.</p>
+    <div class="btn-group sans">
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+      <a href="#visit" class="btn btn-outline">Book a Table</a>
+    </div>
+  </div>
+
+  <!-- Menu Section -->
+  <section id="menu">
+    <div class="section-header">
+      <h2>Signature Menu</h2>
+      <p class="sans">Prepared fresh daily using locally sourced ingredients.</p>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Coffee & Beverages -->
+      <div class="menu-category">
+        <h3>Specialty Coffee & Tea</h3>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Signature Spiced Cortado</h4>
+            <p class="sans">Double ristretto paired with velvety steamed milk and a hint of cardamom.</p>
+          </div>
+          <span class="price sans">₹220</span>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Classic Iced Pour-Over</h4>
+            <p class="sans">Single-origin Arabica brewed over ice with bright citrus notes.</p>
+          </div>
+          <span class="price sans">₹260</span>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Masala Chai Latte</h4>
+            <p class="sans">Assam tea simmered with crushed ginger, cinnamon, and roasted spices.</p>
+          </div>
+          <span class="price sans">₹190</span>
+        </div>
+      </div>
+
+      <!-- Bakery & All-Day Plates -->
+      <div class="menu-category">
+        <h3>Bakery & All-Day Bistro</h3>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Avocado & Feta Sourdough</h4>
+            <p class="sans">House-baked country loaf topped with smashed avocado, whipped feta, and chili oil.</p>
+          </div>
+          <span class="price sans">₹380</span>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Truffle Mushroom Croissant</h4>
+            <p class="sans">Flaky butter croissant filled with roasted wild mushrooms and gruyere.</p>
+          </div>
+          <span class="price sans">₹340</span>
+        </div>
+        <div class="menu-item">
+          <div class="item-info">
+            <h4>Burnt Basque Cheesecake</h4>
+            <p class="sans">Creamy caramelized cheesecake served with warm espresso reduction.</p>
+          </div>
+          <span class="price sans">₹310</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit & Reservation Section -->
+  <section id="visit">
+    <div class="visit-grid">
+      <div class="info-block">
+        <h3>Visit Our Cafe</h3>
+        <p class="sans"><strong>Address:</strong> C-Scheme, Near Central Park, Jaipur, Rajasthan</p>
+        <p class="sans"><strong>Hours:</strong> Monday – Sunday, 8:00 AM – 11:00 PM</p>
+        <p class="sans"><strong>Contact:</strong> +91 98765 43210 | hello@roastandcrumb.in</p>
+        <p class="sans" style="margin-top: 1.5rem;">Whether you're looking for a quiet corner to work or hosting an evening catch-up, reserve a spot ahead of time.</p>
+      </div>
+
+      <div class="info-block sans">
+        <h3>Reserve a Table</h3>
+        <form id="reserveForm">
+          <div class="form-group">
+            <label for="guestName">Full Name</label>
+            <input type="text" id="guestName" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <select id="guests">
+              <option value="2">2 Guests</option>
+              <option value="4">4 Guests</option>
+              <option value="6">6+ Guests</option>
+            </select>
+          </div>
+          <div class="form-group">
