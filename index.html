@@ -22,6 +22,10 @@
       font-family: "Georgia", serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background-color: var(--bg-cream);
       color: var(--espresso);
@@ -36,14 +40,14 @@
     header {
       position: sticky;
       top: 0;
-      background: rgba(250, 247, 242, 0.95);
+      background: rgba(250, 247, 242, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       z-index: 1000;
     }
 
     .nav-container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 1rem 1.5rem;
       display: flex;
@@ -74,26 +78,34 @@
       color: var(--espresso);
       font-size: 0.95rem;
       font-weight: 500;
+      transition: color 0.2s;
     }
 
     nav a:hover {
       color: var(--terracotta);
     }
 
-    /* Hero Section */
+    /* Hero Section with Background Image */
     .hero {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 5.5rem 1.5rem 4.5rem;
+      position: relative;
+      background: linear-gradient(rgba(28, 18, 12, 0.62), rgba(28, 18, 12, 0.68)),
+                  url("https://unsplash.com") center/cover no-repeat;
+      color: #ffffff;
       text-align: center;
+      padding: 7.5rem 1.5rem 6.5rem;
+    }
+
+    .hero-content {
+      max-width: 720px;
+      margin: 0 auto;
     }
 
     .tagline {
       display: inline-block;
       text-transform: uppercase;
-      letter-spacing: 2px;
+      letter-spacing: 2.5px;
       font-size: 0.8rem;
-      color: var(--terracotta);
+      color: #f3c6a8;
       font-weight: 700;
       margin-bottom: 1rem;
     }
@@ -105,10 +117,9 @@
     }
 
     .hero p {
-      max-width: 600px;
-      margin: 0 auto 2rem;
-      color: var(--text-muted);
+      color: #f1eae4;
       font-size: 1.1rem;
+      margin-bottom: 2.2rem;
     }
 
     .btn-group {
@@ -119,14 +130,14 @@
     }
 
     .btn {
-      padding: 0.85rem 1.8rem;
+      padding: 0.9rem 1.9rem;
       border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
       font-size: 0.95rem;
       cursor: pointer;
       border: none;
-      transition: background 0.2s;
+      transition: all 0.2s;
     }
 
     .btn-primary {
@@ -138,22 +149,23 @@
       background: var(--terracotta-dark);
     }
 
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--espresso);
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid #ffffff;
+      color: #ffffff;
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-outline-light:hover {
+      background: #ffffff;
       color: var(--espresso);
     }
 
-    .btn-outline:hover {
-      background: var(--espresso);
-      color: #ffffff;
-    }
-
-    /* Sections */
+    /* General Section Layout */
     section {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
+      padding: 4.5rem 1.5rem;
     }
 
     .section-header {
@@ -170,60 +182,90 @@
       color: var(--text-muted);
     }
 
-    /* Menu Grid */
-    .menu-grid {
+    /* Visual Signature Dishes Grid */
+    .dish-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem;
     }
 
-    .menu-category {
+    .dish-card {
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 2rem;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .menu-category h3 {
-      font-size: 1.4rem;
-      color: var(--terracotta);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1.25rem;
+    .dish-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(44, 30, 22, 0.08);
     }
 
-    .menu-item {
+    .dish-card img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dish-body {
+      padding: 1.5rem;
+    }
+
+    .dish-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 1.25rem;
+      align-items: center;
+      margin-bottom: 0.5rem;
     }
 
-    .menu-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .item-info h4 {
-      font-size: 1.05rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .item-info p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
+    .dish-top h3 {
+      font-size: 1.2rem;
     }
 
     .price {
       font-weight: 700;
-      color: var(--espresso);
-      margin-left: 1rem;
+      color: var(--terracotta);
+      font-size: 1.05rem;
     }
 
-    /* Reservation / Visit Box */
+    .dish-body p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Ambiance Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .gallery-item {
+      border-radius: 12px;
+      overflow: hidden;
+      height: 260px;
+      border: 1px solid var(--border);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Visit & Reservation Box */
     .visit-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
+      gap: 2.5rem;
       background: var(--bg-white);
       border: 1px solid var(--border);
       border-radius: 12px;
@@ -231,13 +273,21 @@
     }
 
     .info-block h3 {
-      font-size: 1.5rem;
+      font-size: 1.6rem;
       margin-bottom: 1rem;
     }
 
     .info-block p {
       color: var(--text-muted);
       margin-bottom: 0.75rem;
+    }
+
+    .cafe-thumb {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-top: 1rem;
     }
 
     .form-group {
@@ -254,7 +304,7 @@
     .form-group input,
     .form-group select {
       width: 100%;
-      padding: 0.7rem;
+      padding: 0.75rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--bg-cream);
@@ -291,110 +341,77 @@
       <a href="#" class="logo">Roast <span>&</span> Crumb</a>
       <nav class="sans">
         <ul>
-          <li><a href="#menu">Menu</a></li>
+          <li><a href="#menu">Signature Menu</a></li>
+          <li><a href="#gallery">Our Space</a></li>
           <li><a href="#visit">Visit & Reserve</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-  <!-- Hero -->
+  <!-- Hero Section -->
   <div class="hero">
-    <span class="tagline sans">Small-Batch Coffee & Freshly Baked Goods</span>
-    <h1>Slow Mornings, Artisanal Brews & Warm Plates</h1>
-    <p class="sans">Step into a cozy neighborhood space crafted for great conversations, specialty pour-overs, and wood-fired sourdough.</p>
-    <div class="btn-group sans">
-      <a href="#menu" class="btn btn-primary">Explore Menu</a>
-      <a href="#visit" class="btn btn-outline">Book a Table</a>
+    <div class="hero-content">
+      <span class="tagline sans">Small-Batch Coffee & Freshly Baked Goods</span>
+      <h1>Slow Mornings, Artisanal Brews & Warm Plates</h1>
+      <p class="sans">Step into a cozy neighborhood space crafted for great conversations, specialty pour-overs, and wood-fired sourdough.</p>
+      <div class="btn-group sans">
+        <a href="#menu" class="btn btn-primary">Explore Menu</a>
+        <a href="#visit" class="btn btn-outline-light">Book a Table</a>
+      </div>
     </div>
   </div>
 
-  <!-- Menu Section -->
+  <!-- Signature Menu with Images -->
   <section id="menu">
     <div class="section-header">
       <h2>Signature Menu</h2>
       <p class="sans">Prepared fresh daily using locally sourced ingredients.</p>
     </div>
 
-    <div class="menu-grid">
-      <!-- Coffee & Beverages -->
-      <div class="menu-category">
-        <h3>Specialty Coffee & Tea</h3>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Signature Spiced Cortado</h4>
-            <p class="sans">Double ristretto paired with velvety steamed milk and a hint of cardamom.</p>
+    <div class="dish-grid">
+      <div class="dish-card">
+        <img src="https://unsplash.com" alt="Signature Spiced Cortado" />
+        <div class="dish-body">
+          <div class="dish-top">
+            <h3>Signature Spiced Cortado</h3>
+            <span class="price sans">₹220</span>
           </div>
-          <span class="price sans">₹220</span>
-        </div>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Classic Iced Pour-Over</h4>
-            <p class="sans">Single-origin Arabica brewed over ice with bright citrus notes.</p>
-          </div>
-          <span class="price sans">₹260</span>
-        </div>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Masala Chai Latte</h4>
-            <p class="sans">Assam tea simmered with crushed ginger, cinnamon, and roasted spices.</p>
-          </div>
-          <span class="price sans">₹190</span>
+          <p class="sans">Double ristretto paired with velvety steamed milk and a subtle hint of roasted cardamom.</p>
         </div>
       </div>
 
-      <!-- Bakery & All-Day Plates -->
-      <div class="menu-category">
-        <h3>Bakery & All-Day Bistro</h3>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Avocado & Feta Sourdough</h4>
-            <p class="sans">House-baked country loaf topped with smashed avocado, whipped feta, and chili oil.</p>
+      <div class="dish-card">
+        <img src="https://unsplash.com" alt="Avocado and Feta Sourdough" />
+        <div class="dish-body">
+          <div class="dish-top">
+            <h3>Avocado & Feta Sourdough</h3>
+            <span class="price sans">₹380</span>
           </div>
-          <span class="price sans">₹380</span>
-        </div>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Truffle Mushroom Croissant</h4>
-            <p class="sans">Flaky butter croissant filled with roasted wild mushrooms and gruyere.</p>
-          </div>
-          <span class="price sans">₹340</span>
-        </div>
-        <div class="menu-item">
-          <div class="item-info">
-            <h4>Burnt Basque Cheesecake</h4>
-            <p class="sans">Creamy caramelized cheesecake served with warm espresso reduction.</p>
-          </div>
-          <span class="price sans">₹310</span>
+          <p class="sans">House-baked country loaf topped with smashed Hass avocado, whipped feta, and chili oil.</p>
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Visit & Reservation Section -->
-  <section id="visit">
-    <div class="visit-grid">
-      <div class="info-block">
-        <h3>Visit Our Cafe</h3>
-        <p class="sans"><strong>Address:</strong> C-Scheme, Near Central Park, Jaipur, Rajasthan</p>
-        <p class="sans"><strong>Hours:</strong> Monday – Sunday, 8:00 AM – 11:00 PM</p>
-        <p class="sans"><strong>Contact:</strong> +91 98765 43210 | hello@roastandcrumb.in</p>
-        <p class="sans" style="margin-top: 1.5rem;">Whether you're looking for a quiet corner to work or hosting an evening catch-up, reserve a spot ahead of time.</p>
+      <div class="dish-card">
+        <img src="https://unsplash.com" alt="Truffle Mushroom Croissant" />
+        <div class="dish-body">
+          <div class="dish-top">
+            <h3>Butter & Truffle Croissant</h3>
+            <span class="price sans">₹340</span>
+          </div>
+          <p class="sans">Flaky French butter croissant baked golden each morning, served warm with herb butter.</p>
+        </div>
       </div>
 
-      <div class="info-block sans">
-        <h3>Reserve a Table</h3>
-        <form id="reserveForm">
-          <div class="form-group">
-            <label for="guestName">Full Name</label>
-            <input type="text" id="guestName" placeholder="Your name" required />
+      <div class="dish-card">
+        <img src="https://unsplash.com" alt="Classic Iced Pour-Over" />
+        <div class="dish-body">
+          <div class="dish-top">
+            <h3>Classic Iced Pour-Over</h3>
+            <span class="price sans">₹260</span>
           </div>
-          <div class="form-group">
-            <label for="guests">Number of Guests</label>
-            <select id="guests">
-              <option value="2">2 Guests</option>
-              <option value="4">4 Guests</option>
-              <option value="6">6+ Guests</option>
-            </select>
-          </div>
-          <div class="form-group">
+          <p class="sans">Single-origin Chikmagalur Arabica brewed over crystal ice with bright citrus notes.</p>
+        </div>
+      </div>
+
+      <div class="dish-card">
